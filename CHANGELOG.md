@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- A `fallbackEngines` chain now moves off `agy` when Antigravity refuses a turn with “Individual quota reached.”;
+  the compact reset span it prints (`Resets in 111h1m51s`) is read as the next attempt time.
+
 ## [8.7.0] - 2026-12-09
 
 ### Added
