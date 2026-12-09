@@ -107,6 +107,7 @@ const USAGE_RE = new RegExp(
     'out of credits|insufficient credits|credit balance is too low|prepaid balance is insufficient',
     'spend (?:cap|limit)', // codex "You hit your spend cap"
     '\\b(?:plan|credits?|spend(?:ing)?|quota) limit reached', // an account's allowance, in a provider's words
+    '\\bquota reached', // agy "Individual quota reached"
   ].join('|'),
   'i',
 );
@@ -203,7 +204,7 @@ export function parseResetTime(text: string, now = Date.now()): string | undefin
     return at.toISOString();
   }
   const span =
-    /\b(?:try again|retry|resets?|available again)\s+(?:in|after)\s+((?:\d+(?:\.\d+)?\s*[a-z]+(?:,?\s+(?:and\s+)?|\b))+)/i.exec(
+    /\b(?:try again|retry|resets?|available again)\s+(?:in|after)\s+((?:\d+(?:\.\d+)?\s*[a-z]+(?:,?\s+(?:and\s+)?)?)+)/i.exec(
       text,
     );
   if (span) {

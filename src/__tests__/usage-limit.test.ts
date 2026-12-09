@@ -164,6 +164,14 @@ describe('classifyUsageLimit', () => {
       ['acp', 'Monthly spending limit reached', 'usage'],
     );
     for (const [engine, text, kind] of cases) expect(classifyUsageLimit(engine, { text })?.kind, text).toBe(kind);
+    // agy's compact reset span: “Resets in 111h1m51s” has no boundary between the units.
+    const individual =
+      'Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 111h1m51s.';
+    expect(classifyUsageLimit('agy', { text: individual, now: NOW })).toEqual({
+      kind: 'usage',
+      message: individual,
+      resetsAt: new Date(NOW + 111 * 3_600_000 + 60_000 + 51_000).toISOString(),
+    });
     expect(classifyUsageLimit('opencode', { text: cases[7][1], now: NOW })?.resetsAt).toBe(
       new Date(NOW + 2_500).toISOString(),
     );
@@ -211,6 +219,9 @@ describe('classifyUsageLimit', () => {
 describe('parseResetTime', () => {
   it('reads spans, ISO times, and a clock time that has passed as tomorrow', () => {
     expect(parseResetTime('resets in 2h 30m', NOW)).toBe(new Date(NOW + 9_000_000).toISOString());
+    expect(parseResetTime('Resets in 111h1m51s', NOW)).toBe(
+      new Date(NOW + 111 * 3_600_000 + 60_000 + 51_000).toISOString(),
+    );
     expect(parseResetTime('try again in 4 days 2 hours 3 minutes', NOW)).toBe(
       new Date(NOW + 4 * 86_400_000 + 2 * 3_600_000 + 3 * 60_000).toISOString(),
     );
